@@ -31,7 +31,7 @@ const BottomSheet = forwardRef<Ref>((props, ref) => {
         </View>
 
         <Text style={styles.subheader}>Your Location</Text>
-        <Link href={'/'} asChild>
+        <Link href={{ pathname:'/(modal)/location-search' as any}} asChild>
           <TouchableOpacity>
             <View style={styles.item}>
               <Ionicons name="location-outline" size={20} color={Colors.medium} />
