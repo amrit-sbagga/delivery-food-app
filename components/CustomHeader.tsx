@@ -15,7 +15,7 @@ const SearchBar = () => (
           <TextInput style={styles.input} placeholder="Restaurants, groceries, dishes" />
         </View>
         {/* <Link href={'/(modal)/filter'} asChild> */}
-        <Link href='/'>
+        <Link href={{ pathname: "/(modal)/filter" as any }} asChild>
           <TouchableOpacity style={styles.optionButton}>
             <Ionicons name="options-outline" size={20} color={Colors.primary} />
           </TouchableOpacity>
@@ -25,9 +25,7 @@ const SearchBar = () => (
   );
 
 const CustomHeader = () => {
-
     const bottomSheetRef = useRef<BottomSheetModal>(null);
-
     const openModal = () => {
       bottomSheetRef.current?.present();
     };
@@ -35,7 +33,6 @@ const CustomHeader = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <BottomSheet ref={bottomSheetRef} />
-
       <View style={styles.container}>
 
         <TouchableOpacity onPress={openModal}>
