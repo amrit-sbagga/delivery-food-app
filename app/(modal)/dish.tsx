@@ -6,13 +6,16 @@ import Colors from '../../constants/Colors';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeInLeft } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
+import useBasketStore from '../../store/basketStore';
 
 const Dish = () => {
     const { id } = useLocalSearchParams();
     const item = getDishById(+id)!;
     const router = useRouter();
+    const { addProduct } = useBasketStore();
 
     const addToCart = () => {
+        addProduct(item);
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         router.back();
     };
