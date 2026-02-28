@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import CustomHeader from '../components/CustomHeader';
 
 export const unstable_settings = {
@@ -8,6 +9,7 @@ export const unstable_settings = {
 
 export default function RootLayoutNav() {
   return (
+    <BottomSheetModalProvider>
       <Stack>
         <Stack.Screen
           name="index"
@@ -16,5 +18,6 @@ export default function RootLayoutNav() {
           }}
         />
       </Stack>
+    </BottomSheetModalProvider>
   );
 }

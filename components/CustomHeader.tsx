@@ -1,9 +1,11 @@
 import { Image, View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native'
-import React from 'react'
+import React, { useRef } from 'react'
 import Colors from '../constants/Colors';
 import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import BottomSheet from './BottomSheet';
 
 const SearchBar = () => (
     <View style={styles.searchContainer}>
@@ -23,18 +25,24 @@ const SearchBar = () => (
   );
 
 const CustomHeader = () => {
+
+    const bottomSheetRef = useRef<BottomSheetModal>(null);
+
+    const openModal = () => {
+      bottomSheetRef.current?.present();
+    };
+    
   return (
     <SafeAreaView style={styles.safeArea}>
+      <BottomSheet ref={bottomSheetRef} />
 
       <View style={styles.container}>
 
-      {/* <TouchableOpacity onPress={openModal}> */}
-      <TouchableOpacity>
+        <TouchableOpacity onPress={openModal}>
           <Image style={styles.bike} source={require('@/assets/images/bike.png')} />
         </TouchableOpacity>
 
-        {/* <TouchableOpacity style={styles.titleContainer} onPress={openModal}> */}
-        <TouchableOpacity style={styles.titleContainer}>
+        <TouchableOpacity style={styles.titleContainer} onPress={openModal}>
           <Text style={styles.title}>Delivery · Now</Text>
           <View style={styles.locationName}>
             <Text style={styles.subtitle}>London</Text>
